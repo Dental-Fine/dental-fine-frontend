@@ -290,11 +290,10 @@ export const AgendarCita = () => {
                     key={opcion}
                     type="button"
                     onClick={() => setDatos({ ...datos, motivoConsulta: opcion })}
-                    className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                      datos.motivoConsulta === opcion
-                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-indigo-300'
-                    }`}
+                    className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${datos.motivoConsulta === opcion
+                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-indigo-300'
+                      }`}
                   >
                     {opcion}
                   </button>
@@ -355,22 +354,20 @@ export const AgendarCita = () => {
                   <button
                     type="button"
                     onClick={() => setDatos({ ...datos, ayudoMedicamento: true })}
-                    className={`px-4 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition ${
-                      datos.ayudoMedicamento === true
-                        ? 'bg-emerald-600 text-white border-emerald-600'
-                        : 'bg-white text-slate-600 border-slate-200'
-                    }`}
+                    className={`px-4 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition ${datos.ayudoMedicamento === true
+                      ? 'bg-emerald-600 text-white border-emerald-600'
+                      : 'bg-white text-slate-600 border-slate-200'
+                      }`}
                   >
                     Sí ayudó
                   </button>
                   <button
                     type="button"
                     onClick={() => setDatos({ ...datos, ayudoMedicamento: false })}
-                    className={`px-4 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition ${
-                      datos.ayudoMedicamento === false
-                        ? 'bg-red-600 text-white border-red-600'
-                        : 'bg-white text-slate-600 border-slate-200'
-                    }`}
+                    className={`px-4 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition ${datos.ayudoMedicamento === false
+                      ? 'bg-red-600 text-white border-red-600'
+                      : 'bg-white text-slate-600 border-slate-200'
+                      }`}
                   >
                     No ayudó
                   </button>

@@ -29,20 +29,27 @@ export const MisCitas = () => {
       // Llamamos al endpoint (ajusta la ruta según el Controller de tu amigo)
       const respuesta = await api.get('/citas/paciente/1');
       
-      // Adaptamos los datos del Backend (Java) a tu formato de Frontend (Mocks)
+      // Adaptamos los datos del Backend (Java) al formato de Frontend
       const citasFormateadas = respuesta.data.map(c => ({
         id: c.id,
-        // Separamos la fecha y hora del LocalDateTime de Java
-        fechaOriginal: c.fecha, // Guardamos el formato original por si se necesita
+        fechaOriginal: c.fecha,
         fecha: c.fecha ? c.fecha.split('T')[0] : 'Sin fecha',
         hora: c.fecha ? c.fecha.split('T')[1].substring(0, 5) : '--:--',
-        doctor: c.dentista ? `Dr. ${c.dentista.nombre}` : 'Por asignar',
-        servicio: c.tipoServicio ? c.tipoServicio.nombre : (c.nombre || 'Consulta General'),
-        clinica: c.clinica ? c.clinica.nombre : 'Clínica Central',
-        ubicacion: c.clinica ? c.clinica.ubicacion : 'Ubicación no disponible',
-        estado: c.estado, // Viene como 'PENDIENTE', 'ATENDIDA', etc.
+        doctor: c.dentista
+          ? (/^dra?\./i.test(c.dentista.nombre || '') ? c.dentista.nombre : `Dr(a). ${c.dentista.nombre}`)
+          : 'Por asignar',
+        servicio: c.tipoServicio ? c.tipoServicio.nombre : (c.nombre || 'Consulta de Valoración'),
+        clinica: c.clinica ? c.clinica.nombre : 'Clínica Dental Fine',
+        ubicacion: c.clinica ? c.clinica.ubicacion : 'Uriangato, Guanajuato • Consultorio Dental',
+        estado: c.estado,
         monto: c.monto,
-        notas: "Consulta recuperada del sistema."
+        fechaCreacion: c.fechaCreacion,
+        motivoConsulta: c.motivoConsulta,
+        signosSintomas: c.signosSintomas,
+        tiempoEvolucion: c.tiempoEvolucion,
+        medicamentosTomados: c.medicamentosTomados,
+        ayudoMedicamento: c.ayudoMedicamento,
+        notas: 'Llega 10 minutos antes de tu cita, realiza tu cepillado habitual antes de acudir y evita automedicarte sin indicación de tu odontólogo.'
       }));
 
       setCitas(citasFormateadas);
@@ -126,7 +133,7 @@ export const MisCitas = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 className="text-3xl font-black text-dark tracking-tight">Mis Citas</h2>
-          <p className="text-slate-500 font-medium mt-1">Administra tus visitas programadas y consulta tu historial médico.</p>
+          <p className="text-slate-500 font-medium mt-1">Administra tus visitas programadas y consulta sus detalles e indicaciones previas.</p>
         </div>
         <button 
           onClick={() => navigate('/paciente/agendar')}
