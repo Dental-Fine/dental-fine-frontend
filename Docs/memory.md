@@ -125,6 +125,8 @@ Sistema SaaS web integral de gestión clínica y administrativa odontológica co
 - [x] **DFI-9 (HU-08)**: Consulta, Cancelación y Reagendamiento Online (CU3, CU4, CU5) - *Joseph André*
   - [x] **DFI-21 (HU08-T01)**: Desarrollar vista "Mis Citas" con filtros por estado (Confirmada, Cancelada, Completada) - *Jesús Guzmán*
   - [x] **DFI-22 (HU08-T02)**: Implementar endpoint `PUT /api/citas/{id}/reagendar` verificando disponibilidad previa - *Jesús Guzmán*
+- [-] **DFI-52 (HU-11)**: Restricción legal de expediente en Portal de Pacientes y módulo de Indicaciones y Cuidados [Implementado en rama `feat/validacion-clinica-itsur-imss`] - *Ricardo Moreno*
+- [-] **DFI-55 (HU-12)**: Pre-triaje clínico (motivo, síntomas, evolución y medicación previa) al agendar cita en línea [Implementado en rama `feat/validacion-clinica-itsur-imss`] - *Ricardo Moreno*
 
 ### EP-03: Gestión de Agenda Central y Operación de Clínica (`DFI-3`)
 *Responsable de Épica: Kevin Haziel Elias Zavala (`HazielZav`)*
@@ -152,11 +154,13 @@ Sistema SaaS web integral de gestión clínica y administrativa odontológica co
 - [x] **DFI-12 (HU-07)**: Mapa Dental e Historial Clínico (Odontograma Interactivo) - *Ricardo Moreno*
   - [x] **DFI-32 (HU07-T01)**: Desarrollo del componente de Odontograma interactivo con SVG/Canvas - *Jesús Guzmán*
   - [x] **DFI-33 (HU07-T02)**: API para almacenamiento de evoluciones dentales asociadas al expediente (`JSONB`) - *Ricardo Moreno*
-- [ ] **HU-07 (Fase 2)**: Odontograma Inicial vs Evolutivo, Dentición Temporal y Simbología Clínica Ampliada - *Kevin Haziel & Luis Fonseca*
+- [ ] **DFI-46 (HU-07 Fase 2)**: Odontograma Inicial vs Evolutivo, Dentición Temporal y Simbología Clínica Ampliada - *Kevin Haziel & Luis Fonseca*
   - [ ] **HU07-F2-T01**: Migración Flyway, modelo JPA y endpoints para Odontograma Inicial, Evolutivo y Dentición Temporal - *Kevin Haziel*
   - [ ] **HU07-F2-T02**: Componente de Odontograma con conmutador adulto/infantil, paleta de simbología extendida y comparativa - *Luis Fonseca*
-- [ ] **HU-10 (Enhancement)**: Autocompletado y validación de domicilio mediante catálogo de códigos postales (SEPOMEX)
+- [ ] **DFI-43 (HU-10 Enhancement)**: Autocompletado y validación de domicilio mediante catálogo de códigos postales (SEPOMEX) - *Ricardo Moreno*
   - [ ] **T01**: Integración de servicio frontend para consulta y autocompletado por código postal con fallback manual
   - [ ] **T02**: Selector dinámico de colonias en modales de paciente y expediente
+- [-] **DFI-58 (HU-13)**: Ampliación de Historia Clínica Odontológica (Antecedentes Patológicos, AHF, APNP, Estomatológicos) y Ficha Fija [Implementado en rama `feat/validacion-clinica-itsur-imss`] - *Ricardo Moreno*
+- [-] **DFI-61 (HU-14)**: Signos Vitales y Diagnóstico CIE-10 en Evoluciones + Odontograma Estándar IMSS (Mixto, Claves 0-9 y Periodontal) [Implementado en rama `feat/validacion-clinica-itsur-imss`] - *Ricardo Moreno*
 - [ ] **DFI-14 (HU-10)**: Registro Transaccional de Pagos y Corte de Caja - *Kevin Haziel*
   - [ ] **DFI-35 (HU10-T01)**: Desarrollo de módulo de previsualización de cobro y registro de auditoría de cierre (Fase 1 Ticket/DetalleTicket) - *Sin asignar*
