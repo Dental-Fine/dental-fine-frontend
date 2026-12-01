@@ -256,7 +256,7 @@ export const ModalEdicionCita = ({ isOpen, onClose, cita, onCitaActualizada }) =
           <div>
             <div className="flex items-center gap-2">
               <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-indigo-50 text-indigo-700">
-                HU-04 • Recepción
+                Recepción
               </span>
               <span className="text-xs font-bold text-slate-400">Cita #{cita?.id || cita?.idCita}</span>
             </div>
@@ -364,34 +364,36 @@ export const ModalEdicionCita = ({ isOpen, onClose, cita, onCitaActualizada }) =
                   <option value="">-- Selecciona un especialista --</option>
                   {dentistas.map(d => (
                     <option key={d.id || d.idDentista} value={d.id || d.idDentista}>
-                      Dr(a). {d.nombre}
+                      {/^dra?\./i.test(d.nombre || '') ? d.nombre : `Dr(a). ${d.nombre}`}
                     </option>
                   ))}
                 </select>
               </div>
 
-              {/* Catálogo 2: Tipo de Servicio / Tratamiento */}
+              {/* Catálogo 2: Tipo de Servicio / Tratamiento (Opcional, se define en consulta) */}
               <div className="space-y-1.5">
                 <label className="text-xs font-black text-slate-700 flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
-                    <Stethoscope size={14} className="text-indigo-600" /> Servicio o Tratamiento *
+                    <Stethoscope size={14} className="text-indigo-600" /> Servicio o Tratamiento (Opcional)
                   </span>
                   {cargandoCatalogos && <span className="text-[10px] text-slate-400 font-normal">Cargando servicios...</span>}
                 </label>
                 <select
-                  required
                   value={tipoServicioId}
                   onChange={e => setTipoServicioId(e.target.value)}
                   disabled={cargandoCatalogos || guardando}
                   className="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-800 focus:outline-none focus:border-indigo-600 transition-colors"
                 >
-                  <option value="">-- Selecciona un servicio --</option>
+                  <option value="">Por definir en consulta / Valoración</option>
                   {servicios.map(s => (
                     <option key={s.id || s.idTipoServicio} value={s.id || s.idTipoServicio}>
                       {s.nombre} {s.monto ? `• $${s.monto}` : ''} {s.tiempoMinutos ? `(${s.tiempoMinutos} min)` : ''}
                     </option>
                   ))}
                 </select>
+                <p className="text-[11px] text-slate-400 font-medium">
+                  El tratamiento definitivo puede asignarlo el odontólogo durante la consulta clínica y al generar el cobro.
+                </p>
               </div>
 
               {/* Selección de Fecha */}

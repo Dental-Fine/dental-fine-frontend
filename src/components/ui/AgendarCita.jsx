@@ -174,6 +174,17 @@ export const AgendarCita = () => {
               <Stethoscope className="text-primary" /> ¿Qué tratamiento necesitas?
             </h3>
             <div className="grid grid-cols-1 gap-3">
+              <button
+                type="button"
+                onClick={() => { setDatos({ ...datos, servicioId: '', servicioNombre: 'Valoración / Por definir en consulta' }); siguiente(); }}
+                className={`p-4 text-left border rounded-2xl font-bold transition-all flex justify-between items-center group cursor-pointer ${datos.servicioNombre === 'Valoración / Por definir en consulta' ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-indigo-200 bg-indigo-50/50 text-indigo-800 hover:border-indigo-500 hover:bg-indigo-50'}`}
+              >
+                <div>
+                  <span className="block">No sé qué tratamiento necesito (Valoración)</span>
+                  <span className="text-xs font-medium text-slate-500">El odontólogo definirá el tratamiento durante tu consulta.</span>
+                </div>
+                <ChevronRight size={18} className="text-indigo-400 group-hover:text-indigo-600 transition-transform group-hover:translate-x-1 shrink-0" />
+              </button>
               {servicios.map((s) => (
                 <button
                   key={s.id}
