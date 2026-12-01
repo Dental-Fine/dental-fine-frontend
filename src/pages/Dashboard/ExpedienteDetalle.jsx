@@ -38,6 +38,21 @@ const DIAGNOSTICOS_CIE10_FRECUENTES = [
   'Z01.2 - Examen odontológico general'
 ];
 
+const PROCEDIMIENTOS_ODONTOLOGICOS_FRECUENTES = [
+  'Obturación con Resina',
+  'Profilaxis / Limpieza Dental',
+  'Sellador de Fosetas y Fisuras',
+  'Aplicación Tópica de Flúor',
+  'Detección de Placa Dentobacteriana',
+  'Valoración y Diagnóstico',
+  'Endodoncia (Tratamiento de Conductos)',
+  'Extracción Simple',
+  'Extracción Quirúrgica',
+  'Colocación de Corona / Prótesis',
+  'Ajuste de Ortodoncia',
+  'Curetaje / Raspado Periodontal'
+];
+
 function calcularEdadTexto(fechaNacimiento) {
   if (!fechaNacimiento) return null;
   const nac = new Date(fechaNacimiento + 'T00:00:00');
@@ -872,11 +887,17 @@ export default function ExpedienteDetalle() {
                   <label className="block text-xs font-bold text-slate-700 mb-1">Procedimiento Odontológico</label>
                   <input
                     type="text"
+                    list="catalogo-procedimientos"
                     value={procedimiento}
                     onChange={(e) => setProcedimiento(e.target.value)}
-                    placeholder="Ej. Obturación con Resina, Profilaxis..."
+                    placeholder="Selecciona o escribe un procedimiento..."
                     className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-600 text-sm font-medium"
                   />
+                  <datalist id="catalogo-procedimientos">
+                    {PROCEDIMIENTOS_ODONTOLOGICOS_FRECUENTES.map(proc => (
+                      <option key={proc} value={proc} />
+                    ))}
+                  </datalist>
                 </div>
               </div>
 
