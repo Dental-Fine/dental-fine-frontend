@@ -120,13 +120,23 @@ export const DashboardPaciente = () => {
         </div>
       </div>
 
-      {/* Historial Reciente */}
+      {/* Indicaciones y Cuidados */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-        <h3 className="text-xl font-bold text-dark mb-4">Historial Reciente</h3>
-        <div className="flex flex-col items-center justify-center py-10 text-slate-400 bg-slate-50 rounded-xl border border-dashed border-slate-200">
-          <FileText size={48} className="mb-4 text-slate-300" />
-          <p className="font-medium text-slate-500">Aún no hay registros en tu historial clínico.</p>
-          <p className="text-sm mt-1">Tus consultas y tratamientos aparecerán aquí.</p>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <h3 className="text-xl font-bold text-dark">Indicaciones y Cuidados de Tratamiento</h3>
+          <button
+            onClick={() => navigate('/paciente/indicaciones')}
+            className="text-sm font-bold text-primary hover:underline cursor-pointer text-left"
+          >
+            Ver todas las recomendaciones
+          </button>
+        </div>
+        <div className="flex flex-col items-center justify-center py-8 text-slate-400 bg-slate-50 rounded-xl border border-dashed border-slate-200 text-center px-4">
+          <FileText size={40} className="mb-3 text-indigo-400" />
+          <p className="font-semibold text-slate-700">Guías de cuidado post-tratamiento disponibles</p>
+          <p className="text-sm text-slate-500 mt-1 max-w-md">
+            Consulta las recomendaciones médicas e indicaciones de recuperación de acuerdo a los tratamientos que llevas en clínica.
+          </p>
         </div>
       </div>
     </div>

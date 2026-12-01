@@ -50,8 +50,9 @@ export const AppRouter = () => {
                     <Route path="/paciente/citas" element={<PortalPacienteLayout><MisCitas /></PortalPacienteLayout>} />
                     <Route path="/paciente/perfil" element={<PortalPacienteLayout><PerfilPaciente /></PortalPacienteLayout>} />
                     <Route path="/paciente/agendar" element={<PortalPacienteLayout><NuevaCita /></PortalPacienteLayout>} />
-                    <Route path="/paciente/expediente" element={<PortalPacienteLayout><MiExpediente /></PortalPacienteLayout>} />
-                    <Route path="/paciente/documentos" element={<PortalPacienteLayout><MisDocumentos /></PortalPacienteLayout>} />
+                    <Route path="/paciente/indicaciones" element={<PortalPacienteLayout><MisDocumentos /></PortalPacienteLayout>} />
+                    <Route path="/paciente/documentos" element={<Navigate to="/paciente/indicaciones" replace />} />
+                    <Route path="/paciente/expediente" element={<Navigate to="/paciente/inicio" replace />} />
                 </Route>
 
                 {/* Ruta 404 - Redirección o Error */}

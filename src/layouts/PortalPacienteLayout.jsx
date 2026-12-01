@@ -82,20 +82,13 @@ export const PortalPacienteLayout = ({ children }) => {
 
           {/* Subtítulo Clínico */}
           <p className={`pl-6 text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2 mt-4 transition-all duration-300 whitespace-nowrap ${isExpanded ? 'opacity-100 h-auto' : 'opacity-0 h-0 overflow-hidden m-0'}`}>
-            Clínico
+            Cuidados
           </p>
 
-          <Link to="/paciente/expediente" className={navItemClass('/paciente/expediente')}>
-            <div className="min-w-[24px] flex justify-center"><Activity size={20} /></div>
-            <span className={`whitespace-nowrap transition-all duration-300 ease-in-out ${isExpanded ? 'opacity-100 ml-3 w-32' : 'opacity-0 ml-0 w-0'}`}>
-              Mi Expediente
-            </span>
-          </Link>
-
-          <Link to="/paciente/documentos" className={navItemClass('/paciente/documentos')}>
+          <Link to="/paciente/indicaciones" className={navItemClass('/paciente/indicaciones')}>
             <div className="min-w-[24px] flex justify-center"><FolderOpen size={20} /></div>
-            <span className={`whitespace-nowrap transition-all duration-300 ease-in-out ${isExpanded ? 'opacity-100 ml-3 w-32' : 'opacity-0 ml-0 w-0'}`}>
-              Documentos
+            <span className={`whitespace-nowrap transition-all duration-300 ease-in-out ${isExpanded ? 'opacity-100 ml-3 w-36' : 'opacity-0 ml-0 w-0'}`}>
+              Indicaciones
             </span>
           </Link>
 

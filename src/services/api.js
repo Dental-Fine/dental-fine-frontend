@@ -97,11 +97,11 @@ export const ApiService = {
     return await response.json();
   },
 
-  actualizarOdontograma: async (expedienteId, estadoDientes) => {
+  actualizarOdontograma: async (expedienteId, estadoDientes, extras = {}) => {
     const response = await fetch(`${BASE_URL}/expedientes/${expedienteId}/odontograma`, {
       method: 'PUT',
       headers: getHeaders(),
-      body: JSON.stringify({ estadoDientes })
+      body: JSON.stringify({ estadoDientes, ...extras })
     });
     if (!response.ok) throw new Error('Error al actualizar odontograma');
     return await response.json();

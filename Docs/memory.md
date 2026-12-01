@@ -99,6 +99,13 @@ Sistema SaaS web integral de gestión clínica y administrativa odontológica co
 * Se integraron y desplegaron mediante Fast-Forward las ramas `feat/DFI-40-configuracion-expedientes` y `feat/DFI-33-evoluciones-dentales` sobre la rama `develop` en ambos repositorios (`dental-fine-backend` y `dental-fine-frontend`), sincronizando con `origin/develop`.
 * Se definieron y registraron en Jira las Historias de Usuario para el Odontograma Fase 2 (Inicial inmutable vs Evolutivo, dentición infantil con Kevin Haziel en Backend y Luis Fonseca en Frontend) y la mejora de autocompletado de códigos postales SEPOMEX.
 
+**2026-11-30**: Validación Clínica ITSUR, Entrevistas con Odontólogos y Referencia IMSS ECE (Rama aislada `feat/validacion-clinica-itsur-imss`).
+* **Portal de Pacientes (Cumplimiento NOM-004):** Restricción RBAC (`HTTP 403`) en `SecurityConfig` sobre `/expedientes/**` para `ROLE_PACIENTE`, retiro del enlace `Mi Expediente` en `PortalPacienteLayout` y conversión de `MisDocumentos` en vista de solo lectura **"Indicaciones y Cuidados de Tratamiento"** sin radiografías ni acciones destructivas.
+* **Pre-triaje en Agendamiento Online:** Nuevo paso en `AgendarCita.jsx` capturando motivo de consulta, signos/síntomas, tiempo de evolución y medicación previa (almacenados en `cita` vía Flyway `V10` y visibles para el doctor en `ModalEdicionCita.jsx`).
+* **Historia Clínica Odontológica Estándar (`V10`):** Renombrado a "Antecedentes Patológicos" e incorporación de 4 bloques en `ModalConfiguracionExpediente.jsx` (APP ampliados con control de crónicos, bifosfonatos e infectocontagiosas; AHF; APNP/Hábitos y Gineco-obstétricos; y Antecedentes Estomatológicos).
+* **UI Ficha Fija (Sticky) + Odontograma IMSS + Signos Vitales/CIE-10:** Refactorización de `ExpedienteDetalle.jsx` con ficha clínica superior anclada fija con modo compacto/expandible, odontograma mixto FDI (adulto 11–48 + infantil 51–85) con paleta de claves 0–9 e indicadores periodontales (`bolsa_periodontal`, `gingivitis`), y notas de evolución con somatometría (TA, Glucosa, FC, Temp) y catálogo CIE-10 odontológico.
+* **Verificación:** Backend 11/11 pruebas JUnit 5 aprobadas (`BUILD SUCCESS`, Flyway V10 validada) y Frontend 12/12 pruebas Vitest + Vite build exitosos. Rama `develop` intacta como respaldo.
+
 ---
 
 ## Cronograma de Jira y Estado de Entregables

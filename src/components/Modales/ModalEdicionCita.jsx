@@ -318,6 +318,31 @@ export const ModalEdicionCita = ({ isOpen, onClose, cita, onCitaActualizada }) =
                 </div>
               </div>
 
+              {/* Pre-triaje clínico ingresado por el paciente al agendar */}
+              {(cita?.motivoConsulta || cita?.signosSintomas || cita?.medicamentosTomados) && (
+                <div className="bg-indigo-50/70 p-4 rounded-2xl border border-indigo-100 space-y-1.5">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-indigo-700 block">
+                    Pre-triaje del Paciente (Contexto previo a consulta)
+                  </span>
+                  {cita?.motivoConsulta && (
+                    <p className="text-xs text-slate-800"><strong>Motivo:</strong> {cita.motivoConsulta}</p>
+                  )}
+                  {cita?.signosSintomas && (
+                    <p className="text-xs text-slate-700"><strong>Signos y síntomas:</strong> {cita.signosSintomas}</p>
+                  )}
+                  {cita?.tiempoEvolucion && (
+                    <p className="text-xs text-slate-700"><strong>Evolución:</strong> {cita.tiempoEvolucion}</p>
+                  )}
+                  {cita?.medicamentosTomados && (
+                    <p className="text-xs text-slate-700">
+                      <strong>Medicación previa:</strong> {cita.medicamentosTomados}
+                      {cita.ayudoMedicamento === true && ' (Reportó mejoría)'}
+                      {cita.ayudoMedicamento === false && ' (Sin mejoría)'}
+                    </p>
+                  )}
+                </div>
+              )}
+
               {/* Catálogo 1: Especialista / Dentista */}
               <div className="space-y-1.5">
                 <label className="text-xs font-black text-slate-700 flex items-center justify-between">
